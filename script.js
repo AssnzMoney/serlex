@@ -47,6 +47,17 @@ const renderCases = () => {
 };
 renderCases();
 
+// Setas de navegação do carrossel de mentores
+const containerPerfis = $('[data-perfis]');
+$$('[data-seta]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    if (!containerPerfis) return;
+    const direcao = btn.dataset.seta === 'dir' ? 1 : -1;
+    const scrollAmount = containerPerfis.clientWidth * 0.75;
+    containerPerfis.scrollBy({ left: direcao * scrollAmount, behavior: 'smooth' });
+  });
+});
+
 // Foto do fundador
 if (CONFIG.fotoFundador) {
   $('.fundador-foto').innerHTML = `<img src="img/${CONFIG.fotoFundador}" alt="Fundador da Serlex">`;
