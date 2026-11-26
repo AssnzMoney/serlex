@@ -121,12 +121,131 @@ strong { font-weight: 700; color: var(--branco); }
 @media (max-width: 860px) {
   .publicos, .checks, .fundador { grid-template-columns: 1fr; }
   .fundador-foto { max-width: 420px; }
+  .cases h2 { max-width: 100%; }
 }
-@media (max-width: 520px) {
+@media (max-width: 580px) {
+  :root {
+    --borda: 1.25rem;
+  }
+  .topo { padding: 1rem var(--borda); }
   .topo .botao { display: none; }
-  .botao { width: 100%; padding-inline: 1.2rem; }
-  .hero .botao { align-self: stretch; }
-  .logos { grid-template-columns: 1fr 1fr; }
+  .marca { font-size: 1.15rem; letter-spacing: .22em; }
+  
+  .hero {
+    min-height: auto;
+    padding: 6.5rem var(--borda) 3.5rem;
+  }
+  .hero h1 {
+    font-size: clamp(1.4rem, 6.5vw, 2.2rem);
+    line-height: 1.25;
+    letter-spacing: -.03em;
+    max-width: 100%;
+    word-break: normal;
+  }
+  .hero-sub {
+    font-size: .95rem;
+    margin: .8rem auto 0;
+  }
+  .hero-lead {
+    font-size: 1.05rem;
+    line-height: 1.5;
+    margin: 1.6rem auto;
+  }
+  .sem-mais {
+    margin: 0 auto 1.8rem;
+    width: 100%;
+  }
+  .sem-mais li {
+    font-size: .95rem;
+    padding: .85rem 0 .85rem 2rem;
+  }
+  .sem-mais li::before {
+    font-size: .95rem;
+  }
+  .hero-texto {
+    font-size: .95rem;
+    line-height: 1.55;
+    margin: 0 auto 2.2rem;
+  }
+  
+  .secao, .fundador, .aplicar {
+    padding: 3.5rem var(--borda);
+  }
+  .secao h2, .aplicar h2 {
+    font-size: clamp(1.6rem, 7vw, 2.4rem);
+    line-height: 1.15;
+  }
+  .cases-cabecalho {
+    margin-bottom: 1.5rem;
+  }
+  .perfis {
+    gap: .75rem;
+    margin-bottom: 3.5rem;
+  }
+  .perfil {
+    flex: 0 0 78vw;
+  }
+  .logos {
+    grid-template-columns: repeat(2, 1fr);
+    margin-bottom: 2.5rem;
+  }
+  .logo {
+    padding: 1rem;
+    aspect-ratio: 16/10;
+  }
+  
+  .publicos {
+    margin-bottom: 2.5rem;
+  }
+  .publico {
+    padding: 1.6rem 1.2rem;
+  }
+  .publico-tag {
+    font-size: 2rem;
+  }
+  .publico p {
+    font-size: .98rem;
+    margin-top: .8rem;
+  }
+  .checks li {
+    padding: 1.2rem 0 1.2rem 2.8rem;
+    font-size: .95rem;
+  }
+  .checks li::before {
+    top: 1.1rem;
+    font-size: 1.25rem;
+  }
+  
+  .fundador blockquote p {
+    font-size: 1.35rem;
+    line-height: 1.35;
+  }
+  
+  .aplicar > p:not(.etiqueta) {
+    font-size: .98rem;
+    margin: 1.2rem auto 2rem;
+  }
+  .aplicar-botoes {
+    flex-direction: column;
+    width: 100%;
+  }
+  
+  .botao {
+    width: 100%;
+    padding: 1.1rem 1.4rem;
+    font-size: .78rem;
+  }
+  .hero .botao {
+    align-self: stretch;
+  }
+  
+  .rodape {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: .8rem;
+    padding: 2.5rem var(--borda);
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
