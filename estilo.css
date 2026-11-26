@@ -316,21 +316,23 @@ strong {
 
 .perfis {
   display: flex;
-  gap: 1rem;
+  gap: 1.25rem;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
-  padding-bottom: 1rem;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 1.5rem;
   margin: 0 calc(var(--borda) * -1) 6rem;
   padding-inline: var(--borda);
   scrollbar-width: thin;
 }
 
 .perfil {
-  flex: 0 0 min(360px, 80vw);
+  flex: 0 0 clamp(280px, 30vw, 360px);
   scroll-snap-align: start;
   margin: 0;
   border: 1px solid var(--linha);
   background: var(--preto-2);
+  border-radius: 8px;
   overflow: hidden;
   transition: border-color .3s, transform .4s;
 }
@@ -342,38 +344,46 @@ strong {
 
 .perfil img {
   width: 100%;
-  height: auto;
+  height: 100%;
+  aspect-ratio: 9/16;
+  object-fit: cover;
+  display: block;
 }
 
 .logos {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  grid-template-columns: repeat(4, 1fr);
   border-top: 1px solid var(--linha);
   border-left: 1px solid var(--linha);
   margin-bottom: 4rem;
 }
 
 .logo {
-  aspect-ratio: 3/2;
-  display: grid;
-  place-items: center;
-  padding: 1.6rem;
+  aspect-ratio: 16/9;
+  min-height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.8rem;
   border-right: 1px solid var(--linha);
   border-bottom: 1px solid var(--linha);
   background: var(--preto);
 }
 
 .logo img {
-  max-height: 100%;
+  max-width: 85%;
+  max-height: 70px;
+  width: auto;
+  height: auto;
   object-fit: contain;
   filter: none;
-  opacity: .9;
+  opacity: .95;
   transition: .4s;
 }
 
 .logo:hover img {
   opacity: 1;
-  transform: scale(1.04);
+  transform: scale(1.05);
 }
 
 .vazio {
@@ -664,19 +674,30 @@ strong {
     margin-bottom: 1.5rem;
   }
   .perfis {
-    gap: .75rem;
+    gap: .85rem;
+    padding-bottom: 1rem;
     margin-bottom: 3.5rem;
   }
   .perfil {
     flex: 0 0 78vw;
+    border-radius: 6px;
+  }
+  .perfil img {
+    aspect-ratio: 9/16;
+    object-fit: cover;
   }
   .logos {
     grid-template-columns: repeat(2, 1fr);
     margin-bottom: 2.5rem;
   }
   .logo {
-    padding: 1rem;
+    min-height: 95px;
+    padding: 1.2rem;
     aspect-ratio: 16/10;
+  }
+  .logo img {
+    max-width: 85%;
+    max-height: 48px;
   }
   
   .publicos {

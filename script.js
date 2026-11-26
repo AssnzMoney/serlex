@@ -29,13 +29,23 @@ aoRolar();
 // Cases: prints dos mentores e logos das empresas
 const vazio = (texto, n) => Array.from({ length: n }, () => `<div class="logo"><span class="vazio">${texto}</span></div>`).join('');
 
-$('[data-perfis]').innerHTML = CONFIG.perfis.length
-  ? CONFIG.perfis.map((f, i) => `<figure class="perfil revelar"><img src="img/${f}" alt="Perfil de mentor ${i + 1} que passou pela Serlex" loading="eager"></figure>`).join('')
-  : vazio('Print do perfil', 4);
+const renderCases = () => {
+  const elPerfis = $('[data-perfis]');
+  const elLogos = $('[data-logos]');
 
-$('[data-logos]').innerHTML = CONFIG.logos.length
-  ? CONFIG.logos.map((f, i) => `<div class="logo revelar"><img src="img/${f}" alt="Logo de empresa cliente ${i + 1}"></div>`).join('')
-  : vazio('Logo', 5);
+  if (elPerfis) {
+    elPerfis.innerHTML = CONFIG.perfis.length
+      ? CONFIG.perfis.map((f, i) => `<figure class="perfil revelar"><img src="img/${f}" alt="Perfil de mentor ${i + 1} que passou pela Serlex" loading="lazy"></figure>`).join('')
+      : vazio('Print do perfil', 4);
+  }
+
+  if (elLogos) {
+    elLogos.innerHTML = CONFIG.logos.length
+      ? CONFIG.logos.map((f, i) => `<div class="logo revelar"><img src="img/${f}" alt="Logo de empresa cliente ${i + 1}" loading="lazy"></div>`).join('')
+      : vazio('Logo', 5);
+  }
+};
+renderCases();
 
 // Foto do fundador
 if (CONFIG.fotoFundador) {
@@ -68,7 +78,17 @@ if (CONFIG.whatsapp) {
 // Revelar ao rolar
 const observador = new IntersectionObserver((entradas) => {
   entradas.forEach((en) => {
-    if (en.isIntersecting) { en.target.classList.add('visto'); observador.unobserve(en.target); }
+    if (en.isIntersecting) {
+      en.target.classList.add('visto');
+      observador.unobserve(en.target);
+    }
   });
-}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-$$('.revelar').forEach((el, i) => { el.style.transitionDelay = `${(i % 4) * 80}ms`; observador.observe(el); });
+}, { threshold: 0.05, rootMargin: '0px 0px 50px 0px' });
+
+const ativarRevelar = () => {
+  $$('.revelar').forEach((el, i) => {
+    el.style.transitionDelay = `${(i % 4) * 60}ms`;
+    observador.observe(el);
+  });
+};
+ativarRevelar();
