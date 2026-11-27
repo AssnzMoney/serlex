@@ -9,7 +9,7 @@ const CONFIG = {
   // WhatsApp Business da agência, só números com DDI e DDD (ex.: '5521999990000')
   whatsapp: '',
   // Prints dos perfis dos mentores (arquivos dentro de img/)
-  perfis: ['ref-1.jpg', 'ref-2.jpg', 'ref-3.jpg', 'ref-4.jpg', 'ref-6.jpg'],
+  perfis: ['ref-1.jpg', 'ref-2.jpg', 'ref-3.jpg', 'ref-4.jpg', 'ref-6.jpg', 'ref-10.jpg', 'ref-11.jpg'],
   // Logos das empresas (arquivos dentro de img/)
   logos: ['ref-5.jpg', 'ref-7.jpg', 'ref-8.jpg', 'ref-9.jpg'],
   // Foto do fundador (arquivo dentro de img/), ex.: 'fundador.jpg'
@@ -34,9 +34,11 @@ const renderCases = () => {
   const elLogos = $('[data-logos]');
 
   if (elPerfis) {
-    elPerfis.innerHTML = CONFIG.perfis.length
-      ? CONFIG.perfis.map((f, i) => `<figure class="perfil revelar"><img src="img/${f}" alt="Perfil de mentor ${i + 1} que passou pela Serlex" loading="lazy"></figure>`).join('')
-      : vazio('Print do perfil', 4);
+    const cards = CONFIG.perfis
+      .map((f, i) => `<figure class="perfil"><img src="img/${f}" alt="Perfil de mentor ${i + 1} que passou pela Serlex" loading="eager"></figure>`)
+      .join('');
+    // Duplica os cards para criar um loop contínuo infinito
+    elPerfis.innerHTML = CONFIG.perfis.length ? cards + cards : vazio('Print do perfil', 4);
   }
 
   if (elLogos) {
@@ -47,16 +49,32 @@ const renderCases = () => {
 };
 renderCases();
 
-// Setas de navegação do carrossel de mentores
+// Rolagem automática contínua do carrossel de mentores (pausa ao passar o mouse ou tocar)
 const containerPerfis = $('[data-perfis]');
-$$('[data-seta]').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    if (!containerPerfis) return;
-    const direcao = btn.dataset.seta === 'dir' ? 1 : -1;
-    const scrollAmount = containerPerfis.clientWidth * 0.75;
-    containerPerfis.scrollBy({ left: direcao * scrollAmount, behavior: 'smooth' });
-  });
-});
+if (containerPerfis && CONFIG.perfis.length) {
+  let pausado = false;
+  let ultimoTempo = null;
+  const velocidadePxPorSeg = 52;
+
+  containerPerfis.addEventListener('mouseenter', () => { pausado = true; });
+  containerPerfis.addEventListener('mouseleave', () => { pausado = false; ultimoTempo = null; });
+  containerPerfis.addEventListener('touchstart', () => { pausado = true; }, { passive: true });
+  containerPerfis.addEventListener('touchend', () => { pausado = false; ultimoTempo = null; }, { passive: true });
+
+  const animarCarrossel = (agora) => {
+    if (!pausado && ultimoTempo !== null) {
+      const dt = Math.min((agora - ultimoTempo) / 1000, 0.1);
+      containerPerfis.scrollLeft += velocidadePxPorSeg * dt;
+      const metade = containerPerfis.scrollWidth / 2;
+      if (metade > 0 && containerPerfis.scrollLeft >= metade) {
+        containerPerfis.scrollLeft -= metade;
+      }
+    }
+    ultimoTempo = agora;
+    requestAnimationFrame(animarCarrossel);
+  };
+  requestAnimationFrame(animarCarrossel);
+}
 
 // Foto do fundador
 if (CONFIG.fotoFundador) {
