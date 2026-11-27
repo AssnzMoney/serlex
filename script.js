@@ -11,7 +11,7 @@ const CONFIG = {
   // Prints dos perfis dos mentores (arquivos dentro de img/)
   perfis: ['ref-1.jpg', 'ref-2.jpg', 'ref-3.jpg', 'ref-4.jpg', 'ref-6.jpg', 'ref-10.jpg', 'ref-11.jpg'],
   // Logos das empresas (arquivos dentro de img/)
-  logos: ['ref-5.jpg', 'ref-7.jpg', 'ref-8.jpg', 'ref-9.jpg'],
+  logos: ['ref-5.jpg', 'ref-7.jpg', 'ref-8.jpg', 'ref-9.jpg', 'ref-12.jpg', 'ref-13.jpg', 'ref-14.jpg'],
   // Foto do fundador (arquivo dentro de img/), ex.: 'fundador.jpg'
   fotoFundador: '',
 };

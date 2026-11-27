@@ -244,14 +244,15 @@ strong {
   font: 700 1.05rem var(--sans);
   text-transform: uppercase;
   letter-spacing: .08em;
-  color: var(--laranja);
+  color: var(--branco);
   margin: .6rem auto 0;
 }
 
-.hero-lead {
+.hero-lead,
+.hero-lead strong {
   font-size: clamp(1.2rem, 2vw, 1.8rem);
   max-width: 44rem;
-  color: var(--branco);
+  color: var(--laranja);
   margin: 2.2rem auto 0;
 }
 
@@ -268,7 +269,7 @@ strong {
   padding: 1rem 0 1rem 2.4rem;
   border-bottom: 1px solid var(--linha);
   position: relative;
-  color: var(--laranja);
+  color: var(--branco);
 }
 
 .sem-mais li::before {
@@ -276,7 +277,7 @@ strong {
   position: absolute;
   left: 0;
   font-weight: 800;
-  color: var(--laranja);
+  color: var(--branco);
 }
 
 .hero-texto {
